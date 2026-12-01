@@ -22,9 +22,14 @@
     b = b.replace(/[?#].*$/, "").replace(/(index|details|generador)\.html$/, "");
     return b.endsWith("/") ? b : b + "/";
   }
-  function link(nombre) {
-    var n = String(nombre || "").trim();
-    return limpiarBase() + (n ? "index.html?nombre=" + encodeURIComponent(n).replace(/%20/g, "+") : "");
+  var porDefecto = (C.confirmacion && C.confirmacion.invitados) || 2;
+  $("invitados").value = porDefecto;
+  function link(nombre, cuantos) {
+    var n = String(nombre || "").trim(), q = [];
+    if (n) q.push("nombre=" + encodeURIComponent(n).replace(/%20/g, "+"));
+    cuantos = parseInt(cuantos, 10);
+    if (cuantos >= 1 && cuantos !== porDefecto) q.push("invitados=" + Math.min(cuantos, 8));
+    return limpiarBase() + (q.length ? "index.html?" + q.join("&") : "");
   }
   function mensaje(nombre, l) {
     return $("mensaje").value.replace(/\{nombre\}/g, String(nombre || "").trim()).replace(/\{link\}/g, l);
@@ -49,13 +54,13 @@
 
   /* --- Un invitado --- */
   function actualizar() {
-    var n = $("nombre").value, l = link(n), tel = $("telefono").value;
+    var n = $("nombre").value, l = link(n, $("invitados").value), tel = $("telefono").value;
     $("res-uno").textContent = l;
     $("abrir-uno").href = l;
     $("wa-uno").href = wa(tel, mensaje(n, l));
     $("wa-uno").textContent = tel.replace(/\D/g, "") ? "Enviar por WhatsApp" : "Elegir contacto en WhatsApp";
   }
-  ["nombre", "telefono", "mensaje"].forEach(function (id) { $(id).addEventListener("input", actualizar); });
+  ["nombre", "invitados", "telefono", "mensaje"].forEach(function (id) { $(id).addEventListener("input", actualizar); });
   $("copiar-uno").addEventListener("click", function () { copiar($("res-uno").textContent); });
   actualizar();
 
@@ -63,9 +68,13 @@
   var filas = [];
   function generar() {
     filas = $("lista").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
-      var m = s.match(/^(.*?)[,;\t]\s*([+\d][\d\s()+-]{6,})\s*$/);
-      var nombre = (m ? m[1] : s).trim(), tel = m ? m[2] : "";
-      return { nombre: nombre, tel: tel, link: link(nombre) };
+      /* nombre, teléfono (opcional), número de invitados (opcional) */
+      var partes = s.split(/[,;\t]/).map(function (x) { return x.trim(); });
+      var nombre = partes.shift(), tel = "", cuantos = "";
+      partes.forEach(function (x) {
+        if (/^[+\d][\d\s()+-]{6,}$/.test(x)) tel = x; else if (/^\d{1,2}$/.test(x)) cuantos = x;
+      });
+      return { nombre: nombre, tel: tel, cuantos: cuantos, link: link(nombre, cuantos) };
     });
     var tb = document.querySelector("#tabla tbody"); tb.innerHTML = "";
     filas.forEach(function (f) {

@@ -19,6 +19,9 @@
 
   /* ---------- Tamaño del libro: hoja 9:16 que cabe en la pantalla ---------- */
   function medir() {
+    /* con el teclado del celular abierto (escribiendo en el formulario) no se cambia el tamaño */
+    var foco = document.activeElement;
+    if (foco && /^(INPUT|TEXTAREA|SELECT)$/.test(foco.tagName) && libro.style.getPropertyValue("--lw")) return;
     var barra = 56, vw = window.innerWidth, vh = window.innerHeight;
     var h = Math.min(vh - barra - 12, (vw - 0) * 16 / 9);
     if (vw >= 600) h = Math.min(h, vh - barra - 28);
@@ -113,6 +116,7 @@
   btnSig.addEventListener("click", function () { siguiente(); });
   btnAtras.addEventListener("click", function () { anterior(); });
   document.addEventListener("keydown", function (e) {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;   /* escribiendo en el formulario */
     if (!abierto) { if (e.key === "Enter" || e.key === " ") abrir(); return; }
     if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); siguiente(); }
     else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); anterior(); }
@@ -121,7 +125,7 @@
   /* Deslizar con el dedo: la hoja sigue al dedo y al soltar termina de pasar (o vuelve) */
   var tx = null, ty = 0, arrastre = null;
   flipEl.addEventListener("touchstart", function (e) {
-    if (!abierto || girando || e.touches.length !== 1) { tx = null; return; }
+    if (!abierto || girando || e.touches.length !== 1 || (e.target.closest && e.target.closest("input, label, button"))) { tx = null; return; }
     tx = e.touches[0].clientX; ty = e.touches[0].clientY; arrastre = null;
   }, { passive: true });
   flipEl.addEventListener("touchmove", function (e) {
@@ -191,6 +195,76 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-accion]"), function (a) {
     var u = enlaces[a.getAttribute("data-accion")]; if (u) a.href = u;
   });
+
+  /* ---------- Formulario de confirmación (última hoja) ----------
+     Cantidad de recuadros "Invitado": del link (?invitados=3) o de config.js */
+  var formHoja = paginas.findIndex ? paginas.findIndex(function (p) { return p.getAttribute("data-pag") === "formulario"; }) : -1;
+  var irForm = document.getElementById("ir-formulario");
+  if (irForm) irForm.addEventListener("click", function (e) {
+    e.preventDefault(); if (formHoja >= 0) irA(formHoja);
+  });
+  (function () {
+    var form = document.getElementById("formulario"); if (!form) return;
+    var cont = document.getElementById("form-invitados"), aviso = document.getElementById("form-aviso");
+    var CC = C.confirmacion || {};
+    var cant = parseInt((function () { try { var q = new URLSearchParams(location.search); return q.get("invitados") || q.get("i"); } catch (e) { return ""; } })(), 10);
+    if (!(cant >= 1)) cant = parseInt(CC.invitados, 10) || 2;
+    cant = Math.max(1, Math.min(cant, CC.maxInvitados || 8));
+
+    function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt) x.textContent = txt; return x; }
+    for (var k = 1; k <= cant; k++) {
+      var c = el("div", "inv"); c.setAttribute("data-n", k);
+      var t = el("p", "inv-tit", "Invitado " + k); if (k > 1) t.appendChild(el("em", "", "Opcional")); c.appendChild(t);
+      var l1 = el("label", "campo", "Nombre y apellido" + (k === 1 ? " *" : ""));
+      var i1 = el("input"); i1.type = "text"; i1.name = "nombre"; i1.autocomplete = k === 1 ? "name" : "off"; i1.setAttribute("autocapitalize", "words");
+      l1.appendChild(i1); c.appendChild(l1);
+      var d = el("div", "campo"); d.appendChild(el("span", "", "¿Asistirá a la celebración?" + (k === 1 ? " *" : "")));
+      var op = el("div", "opciones");
+      [["si", "Sí, allí estaré"], ["no", "No, no podré ir"]].forEach(function (o) {
+        var lb = el("label"), r = el("input"); r.type = "radio"; r.name = "asiste" + k; r.value = o[0];
+        lb.appendChild(r); lb.appendChild(document.createTextNode(o[1])); op.appendChild(lb);
+      });
+      d.appendChild(op); c.appendChild(d);
+      var l3 = el("label", "campo", "¿Tiene alguna restricción alimentaria o alergia?");
+      var i3 = el("input"); i3.type = "text"; i3.name = "restriccion"; i3.autocomplete = "off"; l3.appendChild(i3); c.appendChild(l3);
+      cont.appendChild(c);
+    }
+
+    function leer() {
+      return Array.prototype.map.call(cont.querySelectorAll(".inv"), function (c) {
+        var r = c.querySelector('input[type="radio"]:checked');
+        return { caja: c, nombre: c.querySelector('[name="nombre"]').value.trim(), asiste: r ? r.value : "", restriccion: c.querySelector('[name="restriccion"]').value.trim() };
+      });
+    }
+    cont.addEventListener("input", function (e) { var c = e.target.closest(".inv"); if (c) c.classList.remove("falta"); aviso.hidden = true; });
+    cont.addEventListener("change", function (e) { var c = e.target.closest(".inv"); if (c) c.classList.remove("falta"); aviso.hidden = true; });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var datos = leer(), mal = null;
+      datos.forEach(function (g, i) {
+        var obligatorio = i === 0 || g.nombre || g.asiste || g.restriccion;
+        if (obligatorio && (!g.nombre || !g.asiste)) { g.caja.classList.add("falta"); if (!mal) mal = g; }
+      });
+      if (mal) {
+        aviso.textContent = !mal.nombre ? "Por favor escriba el nombre y apellido." : "Por favor indique si asistirá a la celebración.";
+        aviso.hidden = false; mal.caja.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      var lineas = datos.filter(function (g) { return g.nombre; }).map(function (g, i) {
+        return (i + 1) + ". " + g.nombre + " — " + (g.asiste === "si" ? "✅ Sí asistirá" : "❌ No podrá asistir") +
+          (g.restriccion ? "\n   Restricción o alergia: " + g.restriccion : "");
+      });
+      var texto = (CC.encabezado || "Hola ✨ confirmación de asistencia al cumpleaños 60 de Pepe Portilla") +
+        (invitado ? "\nInvitación: " + invitado : "") + "\n\n" + lineas.join("\n") + "\n\n¡Gracias!";
+      var url = U.whatsapp(CC.whatsapp, texto);
+      document.getElementById("form-wa").href = url;
+      var listo = document.getElementById("form-listo"); listo.hidden = false;
+      setTimeout(function () { listo.scrollIntoView({ behavior: "smooth", block: "end" }); }, 50);
+      var w = null; try { w = window.open(url, "_blank"); } catch (er) {}
+      if (w) { try { w.opener = null; } catch (er) {} } else location.href = url;
+    });
+  })();
 
   /* ---------- Cuenta regresiva ---------- */
   var inicio = new Date(C.evento.inicio).getTime();
@@ -277,7 +351,7 @@
 
   /* #pagina=N abre directo en esa hoja (pruebas) */
   if (/pagina=\d/.test(location.hash)) {
-    var n = parseInt(location.hash.replace(/\D+/g, ""), 10) - 2;   // N = número de pantalla (2..11)
+    var n = parseInt(location.hash.replace(/\D+/g, ""), 10) - 2;   // N = número de pantalla (2..12)
     abrir(); libro.classList.add("abierto");
     if (n > 0 && n < paginas.length) { mostrar([n]); activar(n); }
   }

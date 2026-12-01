@@ -102,21 +102,22 @@
 
         <!-- 7. Vestimenta -->
         <section class="pagina" data-pag="vestimenta" aria-label="Código de vestimenta">
-          <img class="base" src="img/p07_vestimenta.webp" alt="Código de vestimenta: traje formal. Verdes y sus tonalidades, reservados para el cumpleañero." width="1440" height="2560" decoding="async">
+          <img class="base" src="img/p07_vestimenta.webp" alt="Código de vestimenta: traje formal. Fucsias y sus tonalidades: dejar el tono fucsia indicado para la familia del festejado." width="1440" height="2560" decoding="async">
         </section>
 
         <!-- 8. Confirmación -->
         <section class="pagina" data-pag="confirmacion" aria-label="Confirmación de asistencia">
           <img class="base" src="img/p08_confirmacion.webp" alt="Agradecemos su confirmación hasta el 28 de diciembre de 2026. Por la naturaleza de la celebración, este evento será exclusivamente para adultos; agradecemos confirmar únicamente la asistencia de las personas contempladas en su invitación." width="1440" height="2560" decoding="async">
-          <span class="late" style="--l:15.4;--t:62.2;--w:38.8;--h:4.9" data-img="p08_confirmacion"></span>
-          <a class="zona" data-accion="confirmar" target="_blank" rel="noopener" aria-label="Confirmar asistencia por WhatsApp" style="left:14%;top:61%;width:41.6%;height:7.2%"></a>
+          <span class="late" style="--l:30.7;--t:58.1;--w:38.2;--h:4.4" data-img="p08_confirmacion"></span>
+          <!-- "Asistencia" lleva a la hoja del formulario (la última) -->
+          <a class="zona" id="ir-formulario" href="#formulario" aria-label="Ir al formulario de confirmación" style="left:29%;top:56.9%;width:41.6%;height:6.8%"></a>
         </section>
 
         <!-- 9. Hospedaje -->
         <section class="pagina" data-pag="hospedaje" aria-label="Hospedaje con tarifa especial">
           <img class="base" src="img/p09_hospedaje.webp" alt="Hospedaje. Tarifa especial disponible para nuestros amigos en Uzhupud Garden." width="1440" height="2560" decoding="async">
-          <span class="late" style="--l:53;--t:58.5;--w:38.7;--h:4.9" data-img="p09_hospedaje"></span>
-          <a class="zona" data-accion="hospedaje" target="_blank" rel="noopener" aria-label="Reservar hospedaje por WhatsApp" style="left:51.5%;top:57.3%;width:41.7%;height:7.3%"></a>
+          <span class="late" style="--l:34;--t:56.7;--w:38.3;--h:4.5" data-img="p09_hospedaje"></span>
+          <a class="zona" data-accion="hospedaje" target="_blank" rel="noopener" aria-label="Reservar hospedaje por WhatsApp" style="left:32.5%;top:55.6%;width:41.3%;height:6.8%"></a>
         </section>
 
         <!-- 10. Obsequio -->
@@ -131,6 +132,21 @@
         <!-- 11. Te esperamos -->
         <section class="pagina" data-pag="esperamos" aria-label="Te esperamos">
           <img class="base" src="img/p11_esperamos.webp" alt="Te esperamos. Para brindar por la vida y compartir una noche inolvidable." width="1440" height="2560" decoding="async">
+        </section>
+
+        <!-- 12. Formulario de confirmación (el invitado escribe sus datos).
+             La cantidad de recuadros "Invitado" sale del link (?invitados=3) o de config.js -->
+        <section class="pagina" data-pag="formulario" aria-label="Formulario de confirmación de asistencia">
+          <img class="base" src="img/p12_formulario.webp" alt="Agradecemos su confirmación hasta el 28 de diciembre de 2026." width="1440" height="2560" decoding="async">
+          <form class="formulario" id="formulario" novalidate>
+            <div id="form-invitados"></div>
+            <p class="form-aviso" id="form-aviso" role="alert" hidden></p>
+            <button class="form-enviar" type="submit">Enviar confirmación</button>
+            <div class="form-listo" id="form-listo" hidden>
+              <p>¡Gracias! Se abrió WhatsApp con su confirmación; solo falta tocar <b>Enviar</b>.</p>
+              <a id="form-wa" target="_blank" rel="noopener">Si no se abrió, toque aquí</a>
+            </div>
+          </form>
         </section>
       </div>
 

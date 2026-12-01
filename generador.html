@@ -55,6 +55,8 @@
       <label for="nombre">Nombre como aparecerá en la portada</label>
       <input id="nombre" placeholder="Ej: Sr. Juan Pérez y Sra">
       <p class="ayuda">Tip: la palabra "y" baja la segunda parte a otra línea (ej. "Ing. Pedro Orellana y Familia").</p>
+      <label for="invitados">Número de invitados (recuadros para escribir en la hoja de confirmación)</label>
+      <input id="invitados" type="number" min="1" max="8" inputmode="numeric" style="max-width:120px">
       <div class="resultado" id="res-uno">—</div>
       <div class="fila">
         <button class="btn" id="copiar-uno" type="button">Copiar link</button>
@@ -70,8 +72,8 @@
 
     <div class="panel">
       <h2>Lista de invitados</h2>
-      <label for="lista">Un invitado por línea. Opcional: nombre, teléfono</label>
-      <textarea id="lista" placeholder="Sr. Juan Pérez y Sra, 593991234567&#10;Familia Orellana&#10;Dra. Ana López"></textarea>
+      <label for="lista">Un invitado por línea: nombre, teléfono (opcional), número de invitados (opcional)</label>
+      <textarea id="lista" placeholder="Sr. Juan Pérez y Sra, 593991234567, 2&#10;Familia Orellana, , 4&#10;Dra. Ana López"></textarea>
       <div class="fila">
         <button class="btn" id="generar" type="button">Generar links</button>
         <button class="btn sec" id="copiar-todos" type="button">Copiar todos</button>

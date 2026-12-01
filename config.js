@@ -26,9 +26,16 @@ window.INVITACION = {
   /* Botón "Ubicación" (página de fecha y lugar) */
   mapa: "https://maps.app.goo.gl/GHNQRRa73KQDbo7X6",
 
-  /* Botón "Asistencia" (confirmación) */
+  /* Confirmación de asistencia.
+     El botón "Asistencia" lleva a la última hoja (formulario). Ahí el invitado escribe
+     sus datos y al tocar "Enviar confirmación" se abre WhatsApp con todo listo hacia este número.
+     - invitados: cuántos recuadros "Invitado" aparecen si el link no dice otra cosa.
+       Para un invitado en especial se agrega al link  &invitados=3  (lo hace generador.html). */
   confirmacion: {
     whatsapp: "17602141952",
+    invitados: 2,
+    maxInvitados: 8,
+    encabezado: "Hola ✨ confirmación de asistencia al cumpleaños 60 de Pepe Portilla",
     mensaje: "Hola, muchas gracias por la invitación ✨ confirmo la asistencia de {nombre}",
     sinNombre: "(Nombres)"            // si el link no trae ?nombre=
   },

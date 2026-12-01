@@ -228,3 +228,46 @@ a, button { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- 12. Formulario de confirmación (el invitado escribe sus datos) ---------- */
+.formulario {
+  position: absolute; z-index: 5; left: 11.5%; width: 76.7%; top: 30.4%; bottom: 9.6%;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y;
+  font-family: var(--serif); color: #263b2c; padding: 10px 2px 22px; scrollbar-width: thin; scrollbar-color: #a08969 transparent;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 20px), transparent 100%);
+}
+.inv {
+  background: #fbf7eb; border: 1px solid #a08969; border-radius: calc(var(--lw) * .022);
+  padding: calc(var(--lw) * .03) calc(var(--lw) * .04) calc(var(--lw) * .036); margin: 0 0 calc(var(--lw) * .026);
+  transition: border-color .2s, box-shadow .2s;
+}
+.inv-tit { margin: 0; font-size: calc(var(--lw) * .05); font-weight: 500; line-height: 1.1; }
+.inv-tit em { margin-left: .45em; font-size: .5em; opacity: .85; }
+.campo { display: block; margin-top: .6em; font-size: calc(var(--lw) * .036); line-height: 1.2; }
+.campo input[type="text"] {
+  display: block; width: 100%; margin-top: .3em; padding: .3em .55em; min-height: 32px;
+  font-family: inherit; font-size: 16px; color: #263b2c; background: #fffdf6;
+  border: 1px solid #a08969; border-radius: 6px; outline: none; -webkit-appearance: none; appearance: none;
+}
+.campo input[type="text"]:focus { border-color: #263b2c; box-shadow: 0 0 0 2px rgba(38, 59, 44, .15); }
+.opciones { display: flex; flex-wrap: wrap; gap: .3em 1.3em; margin-top: .4em; }
+.opciones label { display: inline-flex; align-items: center; gap: .4em; cursor: pointer; }
+.opciones input {
+  -webkit-appearance: none; appearance: none; flex: none; width: 1.05em; height: 1.05em; margin: 0;
+  border: 1.4px solid #263b2c; border-radius: 50%; display: grid; place-items: center; background: #fffdf6; cursor: pointer;
+}
+.opciones input:checked::after { content: ""; width: .55em; height: .55em; border-radius: 50%; background: #263b2c; }
+.opciones input:focus-visible { outline: 2px solid #b8923f; outline-offset: 2px; }
+.inv.falta { border-color: #a5372a; box-shadow: 0 0 0 2px rgba(165, 55, 42, .18); }
+.form-aviso { margin: .2em 0 .5em; text-align: center; color: #9b2c1f; font-size: calc(var(--lw) * .036); }
+.form-enviar {
+  display: block; margin: calc(var(--lw) * .015) auto calc(var(--lw) * .02); padding: .2em 1.4em; cursor: pointer;
+  font-family: var(--serif); font-style: italic; font-weight: 600; font-size: calc(var(--lw) * .052);
+  color: #f3ead3; background: #1f2a22; border: 1px solid #b8923f; border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .25); animation: late 2.2s ease-in-out infinite;
+}
+.form-enviar:active { transform: scale(.96); }
+.form-listo { text-align: center; font-size: calc(var(--lw) * .037); line-height: 1.3; }
+.form-listo p { margin: .2em 0 .4em; }
+.form-listo a { color: #263b2c; text-decoration: underline; }
