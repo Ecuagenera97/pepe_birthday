@@ -177,94 +177,58 @@
     paginas.forEach(function (p) { var im = p.querySelector(".base"); if (im && im.decode) im.decode().catch(function () {}); });
   });
 
-  /* ---------- Nombre del invitado (hoja del logo) ---------- */
-  if (invitado) {
-    document.getElementById("para-nombre").textContent = invitado;
-    document.getElementById("para").hidden = false;
+  /* ---------- Nombre del invitado en la tapa ---------- */
+  var INV = U.invitado;
+  if (INV.nombre) {
+    var tn = document.getElementById("tapa-nombre"), tnN = document.getElementById("tn-nombre"), tnC = document.getElementById("tn-cuantos");
+    tnN.textContent = INV.nombre;
+    if (INV.invitados) tnC.textContent = "Invitación exclusiva para " + INV.invitados + (INV.invitados === 1 ? " persona" : " personas");
+    tn.hidden = false;
+    /* si el nombre es largo, la letra se achica para que entre en una línea */
+    var ajustar = function () {
+      tnN.style.fontSize = "";
+      var max = tn.clientWidth, w = tnN.scrollWidth;
+      if (w > max && max > 0) tnN.style.fontSize = (parseFloat(getComputedStyle(tnN).fontSize) * max / w * .98) + "px";
+    };
+    ajustar(); window.addEventListener("resize", ajustar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
   }
 
   /* ---------- Enlaces ---------- */
   var enlaces = {
     mapa: C.mapa,
-    confirmar: U.whatsapp(C.confirmacion.whatsapp,
-      C.confirmacion.mensaje.replace(/\{nombre\}/g, invitado || C.confirmacion.sinNombre || "")),
-    hospedaje: U.whatsapp(C.hospedaje.whatsapp, C.hospedaje.mensaje),
-    obsequio: C.obsequio,
-    obsequio2: C.obsequio2
+    hospedaje: U.whatsapp(C.hospedaje.whatsapp, C.hospedaje.mensaje)
   };
   Array.prototype.forEach.call(document.querySelectorAll("[data-accion]"), function (a) {
     var u = enlaces[a.getAttribute("data-accion")]; if (u) a.href = u;
   });
 
-  /* ---------- Formulario de confirmación (última hoja) ----------
-     Cantidad de recuadros "Invitado": del link (?invitados=3) o de config.js */
-  var formHoja = paginas.findIndex ? paginas.findIndex(function (p) { return p.getAttribute("data-pag") === "formulario"; }) : -1;
-  var irForm = document.getElementById("ir-formulario");
-  if (irForm) irForm.addEventListener("click", function (e) {
-    e.preventDefault(); if (formHoja >= 0) irA(formHoja);
+  /* ---------- Hojas aparte: formulario de confirmación y cuentas de las fundaciones ----------
+     Se cargan recién cuando el invitado toca el botón; se abren encima de la invitación
+     y "Volver" la deja tal como estaba (misma hoja, música sonando). */
+  var extra = document.getElementById("extra"), marco = document.getElementById("extra-marco");
+  var extraUrl = "";
+  function abrirExtra(url) {
+    var u = url + (url.indexOf("?") < 0 ? "?" : "&") + "embebido=1" + (location.search ? "&" + location.search.replace(/^\?/, "") : "");
+    if (u !== extraUrl) { marco.src = u; extraUrl = u; }
+    extra.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { extra.classList.add("ver"); }); });
+    try { history.pushState({ extra: 1 }, ""); } catch (e) {}
+  }
+  function cerrarExtra(desdeHistorial) {
+    if (extra.hidden) return;
+    extra.classList.remove("ver");
+    setTimeout(function () { extra.hidden = true; }, 480);
+    if (!desdeHistorial) { try { if (history.state && history.state.extra) history.back(); } catch (e) {} }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-extra]"), function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); abrirExtra(a.getAttribute("data-extra")); });
   });
-  (function () {
-    var form = document.getElementById("formulario"); if (!form) return;
-    var cont = document.getElementById("form-invitados"), aviso = document.getElementById("form-aviso");
-    var CC = C.confirmacion || {};
-    var cant = parseInt((function () { try { var q = new URLSearchParams(location.search); return q.get("invitados") || q.get("i"); } catch (e) { return ""; } })(), 10);
-    if (!(cant >= 1)) cant = parseInt(CC.invitados, 10) || 2;
-    cant = Math.max(1, Math.min(cant, CC.maxInvitados || 8));
-
-    function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt) x.textContent = txt; return x; }
-    for (var k = 1; k <= cant; k++) {
-      var c = el("div", "inv"); c.setAttribute("data-n", k);
-      var t = el("p", "inv-tit", "Invitado " + k); if (k > 1) t.appendChild(el("em", "", "Opcional")); c.appendChild(t);
-      var l1 = el("label", "campo", "Nombre y apellido" + (k === 1 ? " *" : ""));
-      var i1 = el("input"); i1.type = "text"; i1.name = "nombre"; i1.autocomplete = k === 1 ? "name" : "off"; i1.setAttribute("autocapitalize", "words");
-      l1.appendChild(i1); c.appendChild(l1);
-      var d = el("div", "campo"); d.appendChild(el("span", "", "¿Asistirá a la celebración?" + (k === 1 ? " *" : "")));
-      var op = el("div", "opciones");
-      [["si", "Sí, allí estaré"], ["no", "No, no podré ir"]].forEach(function (o) {
-        var lb = el("label"), r = el("input"); r.type = "radio"; r.name = "asiste" + k; r.value = o[0];
-        lb.appendChild(r); lb.appendChild(document.createTextNode(o[1])); op.appendChild(lb);
-      });
-      d.appendChild(op); c.appendChild(d);
-      var l3 = el("label", "campo", "¿Tiene alguna restricción alimentaria o alergia?");
-      var i3 = el("input"); i3.type = "text"; i3.name = "restriccion"; i3.autocomplete = "off"; l3.appendChild(i3); c.appendChild(l3);
-      cont.appendChild(c);
-    }
-
-    function leer() {
-      return Array.prototype.map.call(cont.querySelectorAll(".inv"), function (c) {
-        var r = c.querySelector('input[type="radio"]:checked');
-        return { caja: c, nombre: c.querySelector('[name="nombre"]').value.trim(), asiste: r ? r.value : "", restriccion: c.querySelector('[name="restriccion"]').value.trim() };
-      });
-    }
-    cont.addEventListener("input", function (e) { var c = e.target.closest(".inv"); if (c) c.classList.remove("falta"); aviso.hidden = true; });
-    cont.addEventListener("change", function (e) { var c = e.target.closest(".inv"); if (c) c.classList.remove("falta"); aviso.hidden = true; });
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var datos = leer(), mal = null;
-      datos.forEach(function (g, i) {
-        var obligatorio = i === 0 || g.nombre || g.asiste || g.restriccion;
-        if (obligatorio && (!g.nombre || !g.asiste)) { g.caja.classList.add("falta"); if (!mal) mal = g; }
-      });
-      if (mal) {
-        aviso.textContent = !mal.nombre ? "Por favor escriba el nombre y apellido." : "Por favor indique si asistirá a la celebración.";
-        aviso.hidden = false; mal.caja.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
-      }
-      var lineas = datos.filter(function (g) { return g.nombre; }).map(function (g, i) {
-        return (i + 1) + ". " + g.nombre + " — " + (g.asiste === "si" ? "✅ Sí asistirá" : "❌ No podrá asistir") +
-          (g.restriccion ? "\n   Restricción o alergia: " + g.restriccion : "");
-      });
-      var texto = (CC.encabezado || "Hola ✨ confirmación de asistencia al cumpleaños 60 de Pepe Portilla") +
-        (invitado ? "\nInvitación: " + invitado : "") + "\n\n" + lineas.join("\n") + "\n\n¡Gracias!";
-      var url = U.whatsapp(CC.whatsapp, texto);
-      document.getElementById("form-wa").href = url;
-      var listo = document.getElementById("form-listo"); listo.hidden = false;
-      setTimeout(function () { listo.scrollIntoView({ behavior: "smooth", block: "end" }); }, 50);
-      var w = null; try { w = window.open(url, "_blank"); } catch (er) {}
-      if (w) { try { w.opener = null; } catch (er) {} } else location.href = url;
-    });
-  })();
+  document.getElementById("extra-volver").addEventListener("click", function () { cerrarExtra(false); });
+  window.addEventListener("popstate", function () { cerrarExtra(true); });          /* botón atrás del celular */
+  window.addEventListener("message", function (e) {
+    if (e.origin === location.origin && e.data === "cerrar-extra") cerrarExtra(false);
+  });
 
   /* ---------- Cuenta regresiva ---------- */
   var inicio = new Date(C.evento.inicio).getTime();
@@ -351,7 +315,7 @@
 
   /* #pagina=N abre directo en esa hoja (pruebas) */
   if (/pagina=\d/.test(location.hash)) {
-    var n = parseInt(location.hash.replace(/\D+/g, ""), 10) - 2;   // N = número de pantalla (2..12)
+    var n = parseInt(location.hash.replace(/\D+/g, ""), 10) - 2;   // N = número de pantalla (2..11)
     abrir(); libro.classList.add("abierto");
     if (n > 0 && n < paginas.length) { mostrar([n]); activar(n); }
   }

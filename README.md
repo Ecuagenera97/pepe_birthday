@@ -35,10 +35,18 @@ Abre el archivo → lápiz ✏️ → cambia el texto entre comillas → **Commi
 
 `unaVez: true` en `js/vivo.js` hace que el video se reproduzca una sola vez y quede en el último cuadro (se usa para las flores que se abren).
 
-## Hoja de confirmación (formulario)
+## Invitados y links cortos
 
-La última hoja es un formulario: el invitado escribe nombre y apellido, si asistirá y si tiene alguna restricción alimentaria o alergia. Al tocar **Enviar confirmación** se abre WhatsApp con todo escrito hacia el número de `config.js` (`confirmacion.whatsapp`); el invitado solo toca Enviar. El botón **Asistencia** de la hoja anterior lleva directo a este formulario.
+Cada invitado tiene su link corto, por ejemplo `https://ecuagenera97.github.io/pepe_birthday/?jose-portilla`.
+En la **tapa** aparece su nombre y "Invitación exclusiva para N personas", y el **formulario** trae N recuadros.
 
-**Cuántos recuadros "Invitado" aparecen:**
-- Para todos: en `config.js`, `confirmacion.invitados` (hoy 2).
-- Para un invitado en especial: agrega al link `&invitados=3` (ej. `index.html?nombre=Familia+Orellana&invitados=4`). En `generador.html` está el campo "Número de invitados" y en la lista se escribe `nombre, teléfono, número`.
+- La lista está en **`invitados.js`** (código, nombre, número de personas).
+- Para armarla desde Excel: abre **`generador.html`** (en el link publicado), pega las columnas Nombre y Cantidad,
+  toca **Copiar lista** y pégala en `invitados.js` en GitHub (lápiz ✏️ → Commit changes).
+  Ahí mismo salen los links y el botón para enviarlos por WhatsApp.
+
+## Hojas aparte
+
+Se abren encima de la invitación solo cuando el invitado toca el botón, y **Volver a la invitación** lo deja donde estaba:
+- **`confirmar.html`**: formulario. Al tocar *Enviar confirmación* se abre WhatsApp con todo escrito hacia `confirmacion.whatsapp` de `config.js`.
+- **`aporte.html?f=esperanza`** y **`aporte.html?f=tadeo`**: cuentas de las fundaciones (botones del obsequio). Al tocar el número de cuenta se copia. Los datos están en `config.js` → `aportes`.

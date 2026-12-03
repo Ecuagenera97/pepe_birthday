@@ -23,7 +23,7 @@
   <link rel="preload" as="image" href="img/p02_logo_capa.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -40,15 +40,11 @@
             <img class="logo-img" src="img/p02_logo_capa.webp" alt="60 Pepe Portilla">
             <span class="logo-brillo" aria-hidden="true"></span>
           </div>
-          <div class="para" id="para" hidden>
-            <span class="para-etq">Invitación para</span>
-            <span class="para-nombre" id="para-nombre"></span>
-          </div>
         </section>
 
         <!-- 3. Selva con animales -->
-        <section class="pagina" data-pag="selva" aria-label="Usted está cordialmente invitado a celebrar 60 años">
-          <img class="base" src="img/p03_selva.webp" alt="Pepe Portilla. Usted está cordialmente invitado a celebrar 60 años." width="1440" height="2560" decoding="async">
+        <section class="pagina" data-pag="selva" aria-label="Acompáñennos a festejar los 60 años de Pepe Portilla">
+          <img class="base" src="img/p03_selva.webp" alt="Acompáñennos a festejar los 60 años de Pepe Portilla." width="1440" height="2560" decoding="async">
           <!-- VIDEO: si existe video/p03.mp4 se reproduce aquí (ver js/vivo.js) -->
         </section>
 
@@ -89,9 +85,9 @@
         <!-- 5. Fecha y lugar -->
         <section class="pagina" data-pag="fecha" aria-label="Fecha y lugar">
           <img class="base" src="img/p05_fecha.webp" alt="Sábado 9 de enero, 4pm. El evento tendrá lugar en Uzhupud Garden, Paute - Ecuador." width="1440" height="2560" decoding="async">
-          <span class="late" style="--l:34.7;--t:78;--w:31.9;--h:3.6" data-img="p05_fecha"></span>
-          <a class="zona" data-accion="mapa" target="_blank" rel="noopener" aria-label="Ver ubicación en el mapa" style="left:33%;top:77%;width:35%;height:5.6%"></a>
-          <a class="zona suave" data-accion="mapa" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="left:18%;top:55%;width:64%;height:20%"></a>
+          <span class="late" style="--l:35;--t:78.3;--w:31.3;--h:3" data-img="p05_fecha"></span>
+          <a class="zona" data-accion="mapa" target="_blank" rel="noopener" aria-label="Ver ubicación en el mapa" style="left:33.5%;top:76.9%;width:34.3%;height:5.8%"></a>
+          <a class="zona suave" data-accion="mapa" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="left:17%;top:53%;width:66%;height:22%"></a>
         </section>
 
         <!-- 6. Agenda -->
@@ -102,51 +98,35 @@
 
         <!-- 7. Vestimenta -->
         <section class="pagina" data-pag="vestimenta" aria-label="Código de vestimenta">
-          <img class="base" src="img/p07_vestimenta.webp" alt="Código de vestimenta: traje formal. Fucsias y sus tonalidades: dejar el tono fucsia indicado para la familia del festejado." width="1440" height="2560" decoding="async">
+          <img class="base" src="img/p07_vestimenta.webp" alt="Código de vestimenta: traje formal. Tonos reservados exclusivamente para la familia del festejado: fucsias, rosa y lacre, en todas sus tonalidades." width="1440" height="2560" decoding="async">
         </section>
 
-        <!-- 8. Confirmación -->
+        <!-- 8. Confirmación: "Confirmar asistencia" abre la hoja aparte del formulario (confirmar.html) -->
         <section class="pagina" data-pag="confirmacion" aria-label="Confirmación de asistencia">
-          <img class="base" src="img/p08_confirmacion.webp" alt="Agradecemos su confirmación hasta el 28 de diciembre de 2026. Por la naturaleza de la celebración, este evento será exclusivamente para adultos; agradecemos confirmar únicamente la asistencia de las personas contempladas en su invitación." width="1440" height="2560" decoding="async">
-          <span class="late" style="--l:30.7;--t:58.1;--w:38.2;--h:4.4" data-img="p08_confirmacion"></span>
-          <!-- "Asistencia" lleva a la hoja del formulario (la última) -->
-          <a class="zona" id="ir-formulario" href="#formulario" aria-label="Ir al formulario de confirmación" style="left:29%;top:56.9%;width:41.6%;height:6.8%"></a>
+          <img class="base" src="img/p08_confirmacion.webp" alt="Será un honor contar con su presencia. Le agradecemos tenga la gentileza de comunicarnos su asistencia al recibir esta invitación. Hemos preparado con especial cariño una velada exclusivamente para adultos, reservada para las personas indicadas en su invitación. Agradecemos su comprensión." width="1440" height="2560" decoding="async">
+          <span class="late suave" style="--l:16.8;--t:32.1;--w:66.5;--h:13.9" data-img="p08_confirmacion"></span>
+          <a class="zona suave" data-extra="confirmar.html" href="confirmar.html" aria-label="Confirmar asistencia" style="left:15%;top:31%;width:70%;height:16%"></a>
         </section>
 
         <!-- 9. Hospedaje -->
         <section class="pagina" data-pag="hospedaje" aria-label="Hospedaje con tarifa especial">
           <img class="base" src="img/p09_hospedaje.webp" alt="Hospedaje. Tarifa especial disponible para nuestros amigos en Uzhupud Garden." width="1440" height="2560" decoding="async">
-          <span class="late" style="--l:34;--t:56.7;--w:38.3;--h:4.5" data-img="p09_hospedaje"></span>
-          <a class="zona" data-accion="hospedaje" target="_blank" rel="noopener" aria-label="Reservar hospedaje por WhatsApp" style="left:32.5%;top:55.6%;width:41.3%;height:6.8%"></a>
+          <span class="late" style="--l:32.2;--t:68.2;--w:38.1;--h:4.3" data-img="p09_hospedaje"></span>
+          <a class="zona" data-accion="hospedaje" target="_blank" rel="noopener" aria-label="Reservar hospedaje por WhatsApp" style="left:30.5%;top:66.8%;width:41.5%;height:7.1%"></a>
         </section>
 
-        <!-- 10. Obsequio -->
+        <!-- 10. Obsequio: cada botón abre aparte la hoja con la cuenta de la fundación (aporte.html) -->
         <section class="pagina" data-pag="obsequio" aria-label="Obsequio">
-          <img class="base" src="img/p10_obsequio.webp" alt="Obsequio. Su obsequio en sobre cerrado o transferencia será donado para la Fundación Santa María de la Esperanza o la Conferencia San Vicente de Paúl." width="1440" height="2560" decoding="async">
-          <span class="late suave" style="--l:37.3;--t:53.7;--w:31.8;--h:5.5" data-img="p10_obsequio"></span>
-          <a class="zona suave" data-accion="obsequio" target="_blank" rel="noopener" aria-label="Fundación Santa María de la Esperanza" style="left:36%;top:53.2%;width:34.4%;height:6.6%"></a>
-          <span class="late suave" style="--l:37.3;--t:61;--w:31.8;--h:5.5" data-img="p10_obsequio"></span>
-          <a class="zona suave" data-accion="obsequio2" target="_blank" rel="noopener" aria-label="Conferencia San Vicente de Paúl" style="left:36%;top:60.4%;width:34.4%;height:6.6%"></a>
+          <img class="base" src="img/p10_obsequio.webp" alt="Los momentos más especiales de la vida adquieren un significado aún más hermoso cuando nos permiten hacer el bien. Su obsequio, en sobre cerrado o por transferencia, se donará a la Fundación Santa María de la Esperanza o al Hogar infantil Tadeo Torres." width="1440" height="2560" decoding="async">
+          <span class="late suave" style="--l:35;--t:57.2;--w:31.1;--h:4.9" data-img="p10_obsequio"></span>
+          <a class="zona suave" data-extra="aporte.html?f=esperanza" href="aporte.html?f=esperanza" aria-label="Fundación Santa María de la Esperanza: datos para transferencia" style="left:33.5%;top:56.4%;width:34.1%;height:6.4%"></a>
+          <span class="late suave" style="--l:34.8;--t:64.2;--w:31.2;--h:4.8" data-img="p10_obsequio"></span>
+          <a class="zona suave" data-extra="aporte.html?f=tadeo" href="aporte.html?f=tadeo" aria-label="Hogar infantil Tadeo Torres: datos para transferencia" style="left:33.3%;top:63.4%;width:34.2%;height:6.4%"></a>
         </section>
 
         <!-- 11. Te esperamos -->
         <section class="pagina" data-pag="esperamos" aria-label="Te esperamos">
           <img class="base" src="img/p11_esperamos.webp" alt="Te esperamos. Para brindar por la vida y compartir una noche inolvidable." width="1440" height="2560" decoding="async">
-        </section>
-
-        <!-- 12. Formulario de confirmación (el invitado escribe sus datos).
-             La cantidad de recuadros "Invitado" sale del link (?invitados=3) o de config.js -->
-        <section class="pagina" data-pag="formulario" aria-label="Formulario de confirmación de asistencia">
-          <img class="base" src="img/p12_formulario.webp" alt="Agradecemos su confirmación hasta el 28 de diciembre de 2026." width="1440" height="2560" decoding="async">
-          <form class="formulario" id="formulario" novalidate>
-            <div id="form-invitados"></div>
-            <p class="form-aviso" id="form-aviso" role="alert" hidden></p>
-            <button class="form-enviar" type="submit">Enviar confirmación</button>
-            <div class="form-listo" id="form-listo" hidden>
-              <p>¡Gracias! Se abrió WhatsApp con su confirmación; solo falta tocar <b>Enviar</b>.</p>
-              <a id="form-wa" target="_blank" rel="noopener">Si no se abrió, toque aquí</a>
-            </div>
-          </form>
         </section>
       </div>
 
@@ -155,6 +135,11 @@
         <div class="tapa-cara frente">
           <img src="img/p01_tapa.webp" alt="Libro cerrado con el sello de Pepe Portilla" width="1440" height="2560" fetchpriority="high">
           <button class="zona redonda sello" id="sello" type="button" aria-label="Abrir la invitación"></button>
+          <!-- Nombre del invitado y cantidad de personas (salen de invitados.js según el link) -->
+          <div class="tapa-nombre" id="tapa-nombre" hidden>
+            <span class="tn-nombre" id="tn-nombre"></span>
+            <span class="tn-cuantos" id="tn-cuantos"></span>
+          </div>
         </div>
         <div class="tapa-cara dorso" aria-hidden="true"></div>
       </div>
@@ -173,7 +158,17 @@
   </button>
   <audio id="audio" loop preload="none"></audio>
 
+  <!-- Hojas aparte (formulario de confirmación y cuentas de las fundaciones).
+       Solo se cargan cuando el invitado toca su botón; "Volver" regresa a la invitación tal como estaba. -->
+  <div class="extra" id="extra" hidden>
+    <button class="extra-volver" id="extra-volver" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Volver a la invitación
+    </button>
+    <iframe class="extra-marco" id="extra-marco" title="Hoja aparte"></iframe>
+  </div>
+
   <script src="config.js"></script>
+  <script src="invitados.js"></script>
   <script src="js/comun.js"></script>
   <script src="js/vivo.js"></script>
   <script src="js/app.js"></script>

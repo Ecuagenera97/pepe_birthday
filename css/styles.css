@@ -81,7 +81,7 @@ a, button { touch-action: manipulation; }
 }
 .libro.abriendo .tapa { transform: rotateY(-178deg); }
 .libro.abierto .tapa { display: none; }
-.libro .sello { left: 64%; top: 41%; width: 27%; height: 16%; z-index: 3; }
+.libro .sello { left: 73%; top: 43.5%; width: 23%; height: 12.9%; z-index: 3; }
 .libro.abriendo .sello { opacity: 0; animation: none; transition: opacity .2s; }
 
 /* ---------- Zonas clicables (botones del diseño) ---------- */
@@ -121,7 +121,7 @@ a, button { touch-action: manipulation; }
 @keyframes brillo { 0%, 55% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
 
 /* ---------- 2. Logo ---------- */
-.logo-caja { position: absolute; left: 25.28%; top: 27.11%; width: 50.35%; height: 32.93%; z-index: 3; }
+.logo-caja { position: absolute; left: 22.99%; top: 29.22%; width: 53.06%; height: 36.72%; z-index: 3; }
 .logo-img { width: 100%; height: 100%; opacity: 0; transform: scale(.94); filter: blur(6px) brightness(.7); }
 .logo-brillo {
   position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0;
@@ -174,7 +174,7 @@ a, button { touch-action: manipulation; }
 /* ---------- Agenda: la estrella baja por la línea de puntos ---------- */
 .estrella {
   position: absolute; z-index: 4; pointer-events: none;
-  left: 20.56%; top: 16.56%; width: 10.56%; height: 7.03%;
+  left: 14.24%; top: 17.38%; width: 12.5%; height: 7.62%;
   filter: drop-shadow(0 0 5px rgba(255, 214, 140, .55));
   will-change: transform, opacity;
 }
@@ -182,8 +182,8 @@ a, button { touch-action: manipulation; }
 @keyframes estrella {
   0%    { transform: translateY(0) rotate(0); opacity: 1; }
   8%    { transform: translateY(0) rotate(0); opacity: 1; }
-  72%   { transform: translateY(800%) rotate(360deg); opacity: 1; }
-  80%   { transform: translateY(860%) rotate(400deg); opacity: 0; }
+  72%   { transform: translateY(790%) rotate(360deg); opacity: 1; }
+  80%   { transform: translateY(845%) rotate(400deg); opacity: 0; }
   80.1% { transform: translateY(-60%) rotate(0); opacity: 0; }
   92%   { transform: translateY(0) rotate(0); opacity: 1; }
   100%  { transform: translateY(0) rotate(0); opacity: 1; }
@@ -229,45 +229,34 @@ a, button { touch-action: manipulation; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* ---------- 12. Formulario de confirmación (el invitado escribe sus datos) ---------- */
-.formulario {
-  position: absolute; z-index: 5; left: 11.5%; width: 76.7%; top: 30.4%; bottom: 9.6%;
-  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y;
-  font-family: var(--serif); color: #263b2c; padding: 10px 2px 22px; scrollbar-width: thin; scrollbar-color: #a08969 transparent;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 20px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 20px), transparent 100%);
+/* ---------- 1. Tapa: nombre del invitado (sale del link) ---------- */
+.tapa-nombre {
+  position: absolute; z-index: 2; right: 10.4%; left: 8%; top: 71.2%; text-align: right; pointer-events: none;
 }
-.inv {
-  background: #fbf7eb; border: 1px solid #a08969; border-radius: calc(var(--lw) * .022);
-  padding: calc(var(--lw) * .03) calc(var(--lw) * .04) calc(var(--lw) * .036); margin: 0 0 calc(var(--lw) * .026);
-  transition: border-color .2s, box-shadow .2s;
+.tapa-nombre[hidden] { display: none; }
+.tn-nombre {
+  display: block; white-space: nowrap; line-height: 1.15; color: #d6bd78;
+  font-family: "Pinyon Script", "Great Vibes", cursive; font-size: calc(var(--lw) * .088);
+  text-shadow: 2px 3px 4px rgba(0, 0, 0, .65), 0 0 1px rgba(0, 0, 0, .4);
 }
-.inv-tit { margin: 0; font-size: calc(var(--lw) * .05); font-weight: 500; line-height: 1.1; }
-.inv-tit em { margin-left: .45em; font-size: .5em; opacity: .85; }
-.campo { display: block; margin-top: .6em; font-size: calc(var(--lw) * .036); line-height: 1.2; }
-.campo input[type="text"] {
-  display: block; width: 100%; margin-top: .3em; padding: .3em .55em; min-height: 32px;
-  font-family: inherit; font-size: 16px; color: #263b2c; background: #fffdf6;
-  border: 1px solid #a08969; border-radius: 6px; outline: none; -webkit-appearance: none; appearance: none;
+.tn-cuantos {
+  display: block; margin-top: .1em; white-space: nowrap; color: #a59a77;
+  font-family: var(--serif); font-weight: 500; font-size: calc(var(--lw) * .043);
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, .6);
 }
-.campo input[type="text"]:focus { border-color: #263b2c; box-shadow: 0 0 0 2px rgba(38, 59, 44, .15); }
-.opciones { display: flex; flex-wrap: wrap; gap: .3em 1.3em; margin-top: .4em; }
-.opciones label { display: inline-flex; align-items: center; gap: .4em; cursor: pointer; }
-.opciones input {
-  -webkit-appearance: none; appearance: none; flex: none; width: 1.05em; height: 1.05em; margin: 0;
-  border: 1.4px solid #263b2c; border-radius: 50%; display: grid; place-items: center; background: #fffdf6; cursor: pointer;
+
+/* ---------- Hojas aparte (formulario y cuentas): se abren encima de la invitación ---------- */
+.extra {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--fondo);
+  transform: translateY(100%); transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 }
-.opciones input:checked::after { content: ""; width: .55em; height: .55em; border-radius: 50%; background: #263b2c; }
-.opciones input:focus-visible { outline: 2px solid #b8923f; outline-offset: 2px; }
-.inv.falta { border-color: #a5372a; box-shadow: 0 0 0 2px rgba(165, 55, 42, .18); }
-.form-aviso { margin: .2em 0 .5em; text-align: center; color: #9b2c1f; font-size: calc(var(--lw) * .036); }
-.form-enviar {
-  display: block; margin: calc(var(--lw) * .015) auto calc(var(--lw) * .02); padding: .2em 1.4em; cursor: pointer;
-  font-family: var(--serif); font-style: italic; font-weight: 600; font-size: calc(var(--lw) * .052);
-  color: #f3ead3; background: #1f2a22; border: 1px solid #b8923f; border-radius: 999px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, .25); animation: late 2.2s ease-in-out infinite;
+.extra[hidden] { display: none; }
+.extra.ver { transform: none; }
+.extra-volver {
+  flex: none; align-self: flex-start; margin: calc(8px + env(safe-area-inset-top, 0px)) 10px 6px; padding: 8px 16px 8px 10px;
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--oro-claro);
+  background: rgba(20, 35, 26, .85); border: 1px solid rgba(212, 176, 106, .75); border-radius: 999px;
 }
-.form-enviar:active { transform: scale(.96); }
-.form-listo { text-align: center; font-size: calc(var(--lw) * .037); line-height: 1.3; }
-.form-listo p { margin: .2em 0 .4em; }
-.form-listo a { color: #263b2c; text-decoration: underline; }
+.extra-volver svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.extra-marco { flex: 1; width: 100%; border: 0; background: var(--fondo); }
