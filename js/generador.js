@@ -20,16 +20,17 @@
   msj.value = "Estimado(a) {nombre}:\nCon mucho cariño le compartimos la invitación para celebrar los 60 años de Pepe Portilla. Ábrala aquí 👇\n{link}";
   function mensaje(nombre, l) { return msj.value.replace(/\{nombre\}/g, nombre).replace(/\{link\}/g, l); }
 
-  /* "Sra. Betsy pORTILLA Y FAMILIA" -> "Sra. Betsy Portilla y familia" */
+  /* "Sra. Betsy pORTILLA Y FAMILIA" -> "Sra. Betsy Portilla y Flia." */
   var chicas = { y: 1, e: 1, de: 1, del: 1, la: 1, las: 1, los: 1, familia: 1 };
   function ordenar(nombre) {
     return String(nombre || "").replace(/\s+/g, " ").trim().split(" ").map(function (p, i) {
       var l = p.toLowerCase();
+      if (i > 0 && /^(familia|flia)\.?$/.test(l)) return "Flia.";      /* "familia" va abreviado */
       if (i > 0 && chicas[l.replace(/[.,]/g, "")]) return l;
       return l.charAt(0).toUpperCase() + l.slice(1);
     }).join(" ");
   }
-  /* código corto: "Sr. José Portilla y familia" -> "jose-portilla" */
+  /* código corto: "Sr. José Portilla y Flia." -> "jose-portilla" */
   var titulos = /^(sr|sra|srta|sres|dr|dra|ing|arq|lcdo|lcda|lic|ab|abg|econ|mgs|msc|phd|don|dona|familia|flia)$/;
   function codigo(nombre, usados) {
     var partes = U.slug(nombre).split("-");

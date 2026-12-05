@@ -13,6 +13,6 @@
    o arma la lista desde Excel en generador.html y pégala aquí.
    ===================================================================== */
 window.INVITADOS = [
-  { codigo: "jose-portilla", nombre: "Sr. José Portilla y familia", invitados: 5 },
-  { codigo: "betsy-portilla", nombre: "Sra. Betsy Portilla y familia", invitados: 4 },
+  { codigo: "jose-portilla", nombre: "Sr. José Portilla y Flia.", invitados: 4 },
+  { codigo: "betsy-portilla", nombre: "Sra. Betsy Portilla y Flia.", invitados: 4 },
 ];
