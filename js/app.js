@@ -182,7 +182,7 @@
   if (INV.nombre) {
     var tn = document.getElementById("tapa-nombre"), tnN = document.getElementById("tn-nombre"), tnC = document.getElementById("tn-cuantos");
     tnN.textContent = INV.nombre;
-    if (INV.invitados) tnC.textContent = "Invitación exclusiva para " + INV.invitados + (INV.invitados === 1 ? " persona" : " personas");
+    if (INV.invitados) tnC.textContent = INV.invitados + (INV.invitados === 1 ? " invitado." : " invitados.");
     tn.hidden = false;
     /* si el nombre es largo, la letra se achica para que entre en una línea */
     var ajustar = function () {

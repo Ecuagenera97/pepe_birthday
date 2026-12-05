@@ -241,7 +241,7 @@ a, button { touch-action: manipulation; }
 }
 .tn-cuantos {
   display: block; margin-top: .1em; white-space: nowrap; color: #a59a77;
-  font-family: var(--serif); font-weight: 500; font-size: calc(var(--lw) * .043);
+  font-family: var(--serif); font-weight: 500; font-size: calc(var(--lw) * .045); word-spacing: .12em; font-variant-numeric: lining-nums;
   text-shadow: 1px 2px 3px rgba(0, 0, 0, .6);
 }
 
