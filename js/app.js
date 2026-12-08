@@ -186,9 +186,13 @@
     tn.hidden = false;
     /* si el nombre es largo, la letra se achica para que entre en una línea */
     var ajustar = function () {
-      tnN.style.fontSize = "";
+      tnN.style.fontSize = ""; tnN.style.whiteSpace = "";
       var max = tn.clientWidth, w = tnN.scrollWidth;
-      if (w > max && max > 0) tnN.style.fontSize = (parseFloat(getComputedStyle(tnN).fontSize) * max / w * .98) + "px";
+      if (!(w > max && max > 0)) return;
+      var f = max / w * .98, base = parseFloat(getComputedStyle(tnN).fontSize);
+      /* nombres muy largos: en vez de achicar demasiado, pasan a dos líneas */
+      if (f < .72) { tnN.style.whiteSpace = "normal"; tnN.style.fontSize = (base * .78) + "px"; }
+      else tnN.style.fontSize = (base * f) + "px";
     };
     ajustar(); window.addEventListener("resize", ajustar);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
