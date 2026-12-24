@@ -140,7 +140,7 @@ window.INVITADOS = [
   { codigo: "galo-salamea", nombre: "Sr. Galo Salamea y Sra.", invitados: 2 },
   { codigo: "cristina-cordova", nombre: "Sra. Cristina Córdova y Esposo", invitados: 2 },
   { codigo: "miguel-pacheco", nombre: "Dr. Miguel Pacheco y Sra.", invitados: 2 },
-  { codigo: "carlos-crespo", nombre: "Eco. Carlos Crespo", invitados: 1 },
+  { codigo: "carlos-crespo", nombre: "Eco. Carlos Crespo S. y Sra.", invitados: 2 },
   { codigo: "juan-fernando-cordero", nombre: "Ing. Juan Fernando Cordero C y Sra.", invitados: 2 },
   { codigo: "sandra-roldan", nombre: "Ing. Sandra Roldán e Hijo", invitados: 2 },
   { codigo: "daniel-ordonez", nombre: "Sr. Daniel Ordóñez y Sra.", invitados: 2 },
