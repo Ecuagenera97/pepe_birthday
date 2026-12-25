@@ -399,4 +399,7 @@ window.INVITADOS = [
   { codigo: "scott-blount", nombre: "Sr. Scott Blount", invitados: 1 },
   { codigo: "cristobal-quezada", nombre: "Sr. Cristóbal Quezada y Sra.", invitados: 2 },
   { codigo: "alexandra-quintanilla", nombre: "Sra. Alexandra Quintanilla", invitados: 2 },
+  { codigo: "jorge-fernandez-de-cordoba", nombre: "Sr. Jorge Fernández de Córdoba y Sra.", invitados: 2 },
+  { codigo: "eduardo-guzman", nombre: "Sr. Eduardo Guzmán y Sra.", invitados: 2 },
+  { codigo: "hitler-guzman", nombre: "Sr. Hitler Guzmán y Sra.", invitados: 2 },
 ];
