@@ -56,7 +56,7 @@ window.INVITADOS = [
   { codigo: "nixon-vergara", nombre: "Sr. Nixon Vergara y Sra.", invitados: 2 },
   { codigo: "fernando-gonzalez", nombre: "Dr. Fernando González y Sra.", invitados: 2 },
   { codigo: "valentin-bermeo", nombre: "Sr. Valentín Bermeo y Sra.", invitados: 2 },
-  { codigo: "ines-vintimilla", nombre: "Sra. Inés Vintimilla", invitados: 3 },
+  { codigo: "ines-vintimilla", nombre: "Sra. Inés Vintimilla", invitados: 2 },
   { codigo: "jose-david-encalada", nombre: "Sr. José David Encalada y Sra.", invitados: 2 },
   { codigo: "olmedo-calle", nombre: "Sr. Olmedo Calle y Sra.", invitados: 2 },
   { codigo: "francisco-calle", nombre: "Padre Francisco Calle", invitados: 1 },
