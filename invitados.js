@@ -402,4 +402,5 @@ window.INVITADOS = [
   { codigo: "jorge-fernandez-de-cordoba", nombre: "Sr. Jorge Fernández de Córdoba y Sra.", invitados: 2 },
   { codigo: "eduardo-guzman", nombre: "Sr. Eduardo Guzmán y Sra.", invitados: 2 },
   { codigo: "hitler-guzman", nombre: "Sr. Hitler Guzmán y Sra.", invitados: 2 },
+   { codigo: "eduardo-tosi", nombre: "Sr. Eduardo Tosi y Sra.", invitados: 2 },
 ];
