@@ -404,7 +404,7 @@ window.INVITADOS = [
   { codigo: "hitler-guzman", nombre: "Sr. Hitler Guzmán y Sra.", invitados: 2 },
    { codigo: "eduardo-tosi", nombre: "Sr. Eduardo Tosi y Sra.", invitados: 2 },
    { codigo: "mauricio-romo", nombre: "Sr. Mauricio Romo y Sra.", invitados: 2 },
-  { codigo: "esteban-granizo", nombre: "Sr. Esteban Granizo Eljuri y Sra.", invitados: 2 },
+  { codigo: "esteban-granizo", nombre: "Sr. Esteban Granizo y Sra. Ma. Clara Eljuri", invitados: 2 },
   { codigo: "oswaldo-orellana", nombre: "Sr. Oswaldo Orellana y Sra.", invitados: 2 },
   { codigo: "gabriela-de-suarez", nombre: "Sra. Gabriela de Suárez y Acompañante", invitados: 2 },
 ];
