@@ -23,7 +23,7 @@ window.INVITADOS = [
   { codigo: "rodrigo-cordero", nombre: "Sr. Rodrigo Cordero y Sra.", invitados: 2 },
   { codigo: "juan-manuel-cordero", nombre: "Sr. Juan Manuel Cordero y Sra.", invitados: 2 },
   { codigo: "bernardo-polo", nombre: "Sr. Bernardo Polo, Sra. e Hijos", invitados: 4 },
-  { codigo: "juan-cordero", nombre: "Sr. Juan Cordero y Sra.", invitados: 2 },
+  { codigo: "juan-cordero", nombre: "Sr. Juan Cordero y Sra.", invitados: 3 },
   { codigo: "juan-francisco-cordero", nombre: "Sr. Juan Francisco Cordero y Sra.", invitados: 2 },
   { codigo: "xavier-cordero", nombre: "Sr. Xavier Cordero y Sra.", invitados: 2 },
   { codigo: "carmen-lucia-cordero", nombre: "Sra. Carmen Lucía Cordero e Hija", invitados: 2 },
