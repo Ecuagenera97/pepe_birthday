@@ -347,7 +347,7 @@ window.INVITADOS = [
   { codigo: "diana-portilla-delgado", nombre: "Sra. Diana Portilla Delgado", invitados: 1 },
   { codigo: "patrick-rubio", nombre: "Sr. Patrick Rubio y Sra.", invitados: 2 },
   { codigo: "adalberto-bacior", nombre: "Padre Adalberto Bacior", invitados: 1 },
-  { codigo: "margarita-aguilar", nombre: "Sra. Margarita Aguilar", invitados: 3 },
+  { codigo: "margarita-aguilar", nombre: "Sra. Margarita Aguilar", invitados: 1 },
   { codigo: "byron-pineda", nombre: "Sr. Byron Pineda", invitados: 1 },
   { codigo: "javier-rios", nombre: "Sr. Javier Ríos", invitados: 1 },
   { codigo: "cali-bianchi", nombre: "Sr. Cali Bianchi y Sra.", invitados: 2 },
