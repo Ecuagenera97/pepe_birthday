@@ -407,4 +407,6 @@ window.INVITADOS = [
   { codigo: "esteban-granizo", nombre: "Sr. Esteban Granizo y Sra. Ma. Clara Eljuri", invitados: 2 },
   { codigo: "oswaldo-orellana", nombre: "Sr. Oswaldo Orellana y Sra.", invitados: 2 },
   { codigo: "gabriela-de-suarez", nombre: "Sra. Gabriela de Suárez y Acompañante", invitados: 2 },
+  { codigo: "juana-crespo", nombre: "Sra. Juana Crespo", invitados: 1 },
+  { codigo: "sandra-jara", nombre: "Sra. Sandra Jara", invitados: 1 },
 ];
