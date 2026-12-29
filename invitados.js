@@ -409,4 +409,5 @@ window.INVITADOS = [
   { codigo: "gabriela-de-suarez", nombre: "Sra. Gabriela de Suárez y Acompañante", invitados: 2 },
   { codigo: "juana-crespo", nombre: "Sra. Juana Crespo", invitados: 1 },
   { codigo: "sandra-jara", nombre: "Sra. Sandra Jara", invitados: 1 },
+  { codigo: "roman-lopez", nombre: "Sr. Román López y Acompañantes", invitados: 3 },
 ];
