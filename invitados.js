@@ -415,4 +415,5 @@ window.INVITADOS = [
   { codigo: "trajano-rios", nombre: "Abog. Trajano Ríos y Sra.", invitados: 2 },
   { codigo: "marcelo-leon-ordonez", nombre: "Sr. Marcelo León Ordóñez y Sra.", invitados: 2 },
   { codigo: "miguel-moscoso-s", nombre: "Sr. Miguel Moscoso S. y Sra. Anita Lucía Riofrío", invitados: 2 },
+  { codigo: "ismael-maldonado", nombre: "Sr. Ismael Maldonado y Sra.", invitados: 2 },
 ];
