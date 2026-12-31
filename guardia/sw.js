@@ -1,4 +1,4 @@
-var V='ingreso-v1',A=['./','index.html','app.js','jsqr.js','manifest.json','icono.png'];
+var V='ingreso-v2',A=['./','index.html','app.js','jsqr.js','manifest.json','icono.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(A)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('ingreso-')===0&&x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 /* primero la red (para recibir mejoras); sin internet, lo guardado */

@@ -11,14 +11,16 @@ function est(c){var x=estado[c]||[0,'',''],n=x[0],a=x[1],b=x[2];cola.forEach(fun
 function hora(t){return new Date(t).toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Guayaquil'})}
 function pinta(){var e=0,t=0,vis={};lista.forEach(function(g){vis[g.c]=1;if(g.e==='Confirmado')t+=g.k;e+=est(g.c)[0]});$('cont').innerHTML=e+' <small>de '+t+' ya ingresaron</small>';$('pru').hidden=!prueba;var r=$('red');r.className=enLinea&&!cola.length?'':'off';r.textContent=!enLinea?'Sin internet'+(cola.length?' · '+cola.length+' por enviar':''):cola.length?'Enviando '+cola.length:'En línea'}
 function pide(url,op){var c=new AbortController(),t=setTimeout(function(){c.abort()},25000);op=op||{};op.signal=c.signal;return fetch(url,op).then(function(r){return r.json()}).finally(function(){clearTimeout(t)})}
-function baja(full){return pide(API+'?a='+(full?'lista':'estado')+'&p='+encodeURIComponent(clave)).then(function(d){if(!d.ok){if(d.error==='clave')throw{clave:1};throw d}enLinea=true;if(d.prueba!==prueba){prueba=d.prueba;S('prueba',prueba)}if(d.lista){lista=d.lista;S('lista',lista)}estado=d.estado;S('estado',estado);pinta();return d})}
+function baja(full,fresca){return pide(API+'?a='+(full?'lista':'estado')+(fresca?'&f=1':'')+'&p='+encodeURIComponent(clave)).then(function(d){if(!d.ok){if(d.error==='clave')throw{clave:1};throw d}enLinea=true;if(d.prueba!==prueba){prueba=d.prueba;S('prueba',prueba)}if(d.lista){lista=d.lista;S('lista',lista)}estado=d.estado;S('estado',estado);pinta();return d})}
 function sube(){if(ocupado||!cola.length)return Promise.resolve();ocupado=true;var env=cola.slice(0,100);return pide(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({p:clave,eventos:env})}).then(function(d){if(!d.ok)throw d;var h={};d.hechos.forEach(function(i){h[i]=1});cola=cola.filter(function(v){return!h[v.id]});S('cola',cola);estado=d.estado;S('estado',estado);enLinea=true}).catch(function(){enLinea=false}).then(function(){ocupado=false;pinta();if(cola.length&&enLinea)return sube()})}
 var vuelta=0;function sinc(){vuelta++;(cola.length?sube():Promise.resolve()).then(function(){return baja(vuelta%9===0||!lista.length)}).catch(function(e){if(e&&e.clave){sale();return}enLinea=false;pinta()})}
 function sale(){clave='';S('clave','');apaga();$('app').hidden=true;$('login').hidden=false}
 /* ---- ficha del invitado ---- */
-function abre(c,qr){var g=lista.find(function(x){return x.c===c});suena(g&&g.e==='Confirmado'&&!est(c)[0]);
- if(!g){$('hoja').className='r';$('cu').innerHTML='<div class="e">CÓDIGO NO RECONOCIDO</div><h2>No está en la lista</h2><div class="m">Búsquelo por su nombre en «Buscar» o consulte con la familia.</div>';act=null;pie('<button class="g" data-a="buscar">Buscar por nombre</button><button class="s" data-a="cierra">Volver</button>');$('hoja').hidden=false;return}
- act=g;var x=est(c),ya=x[0],falta=Math.max(0,g.k-ya),cl,tit,sub,m='';
+var viendo='';
+function abre(c,qr,rev){var g=lista.find(function(x){return x.c===c});if(!rev)suena(g&&g.e==='Confirmado'&&!est(c)[0]);
+ if(!g){act=null;viendo=c;var mu=/^MUESTRA/.test(c),bu=qr&&!mu&&c!=='?'&&!rev&&enLinea;$('hoja').className=mu?'d':'r';$('cu').innerHTML=mu?'<div class="e">TARJETA DE MUESTRA</div><h2>El lector funciona bien</h2><div class="m">Esta tarjeta es solo un ejemplo y no pertenece a ningún invitado. Pruebe con una de las tarjetas enviadas.</div>':bu?'<div class="e">BUSCANDO…</div><h2>Un momento</h2><div class="m">Actualizando la lista de invitados.</div>':'<div class="e">CÓDIGO NO RECONOCIDO</div><h2>'+(c==='?'?'No es una tarjeta de ingreso':'No está en la lista')+'</h2><div class="m">Búsquelo por su nombre en «Buscar» o consulte con la familia.</div>'+(c==='?'?'':'<div class="m"><small>Código leído</small>'+esc(c)+'</div>');
+ if(bu)baja(true,true).catch(function(){}).then(function(){if(viendo===c&&!$('hoja').hidden)abre(c,true,true)});pie('<button class="g" data-a="buscar">Buscar por nombre</button><button class="s" data-a="cierra">Volver</button>');$('hoja').hidden=false;return}
+ act=g;viendo=c;if(!rev&&enLinea)confirma(c,qr);var x=est(c),ya=x[0],falta=Math.max(0,g.k-ya),cl,tit,sub,m='';
  if(ya>=g.k){cl='a';tit=qr?'ESTE CÓDIGO YA SE USÓ':'YA INGRESARON';sub='Ingresaron '+per(ya)+' a las '+x[1]+(x[2]!==x[1]?' (el último grupo, '+x[2]+')':'');m='<div class="m"><small>Atención</small>Puede que hayan reenviado la tarjeta. Verifique quién la presenta antes de permitir el ingreso.</div>'}
  else if(ya){cl='d';tit='INGRESO PARCIAL';sub='Ya ingresaron '+ya+' de '+g.k+' ('+x[1]+'). Faltan '+falta}
  else if(g.e==='Confirmado'){cl='v';tit='CONFIRMADO';sub=per(g.k)}
@@ -32,9 +34,11 @@ function abre(c,qr){var g=lista.find(function(x){return x.c===c});suena(g&&g.e==
  var cta=ya>=g.k?'Registrar de todos modos':g.e==='Confirmado'?'Registrar ingreso':'Autorizado: registrar ingreso';
  pie(ya>=g.k?'<button class="g" data-a="cierra">Volver</button><button class="s" data-a="otra">Permitir otro ingreso</button><button class="s" data-a="deshacer">Corregir: fue un error</button>':b+'<button class="g" data-a="entra">'+cta+'</button>'+(ya?'<button class="s" data-a="deshacer">Corregir: fue un error</button>':'')+'<button class="s" data-a="cierra">Volver sin registrar</button>');
  $('hoja').hidden=false}
+/* otro guardia pudo registrar el mismo código hace un segundo: se revisa en el Drive y se corrige la pantalla */
+function confirma(c,qr){var a=est(c)[0];(cola.length?sube():Promise.resolve()).then(function(){return baja(false)}).then(function(){if(viendo===c&&act&&!$('hoja').hidden&&est(c)[0]!==a){suena(false);abre(c,qr,true)}}).catch(function(){})}
 function pie(h){$('pie').innerHTML=h}
-function cierra(){$('hoja').hidden=true;act=null;ultT=Date.now();if(!$('bus').hidden)busca()}
-function evento(n,x){var v={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),c:act.c,n:n,t:Date.now(),g:guardia};if(x)v.x=1;cola.push(v);S('cola',cola);pinta();sube()}
+function cierra(){$('hoja').hidden=true;act=null;viendo='';ultT=Date.now();if(!$('bus').hidden)busca()}
+function evento(n,x){var v={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),c:act.c,n:n,t:Date.now(),g:guardia};if(x)v.x=1;cola.push(v);S('cola',cola);pinta();var g=act,t0=est(g.c)[0];viendo='ok'+v.id;sube().then(function(){var t=est(g.c)[0];if(n>0&&!x&&t>g.k&&t>t0&&viendo==='ok'+v.id&&!$('hoja').hidden){suena(false);$('hoja').className='a';$('cu').innerHTML='<div class="e">ATENCIÓN</div><h2>'+esc(g.n)+'</h2><div class="k">Otro guardia registró esta misma tarjeta al mismo tiempo</div><div class="m">Van '+per(t)+' registradas y la invitación es para '+per(g.k)+'. Si es un error, búsquelo por su nombre y toque «Corregir».</div>'}})}
 $('pie').onclick=function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a;
  if(a==='cierra')cierra();else if(a==='buscar'){cierra();modo(2)}
  else if(a==='mas'||a==='menos'){num=Math.max(1,Math.min(20,num+(a==='mas'?1:-1)));$('nu').textContent=num}
@@ -66,7 +70,7 @@ function entra(){$('login').hidden=true;$('app').hidden=false;pinta();enciende()
 $('login').onsubmit=function(e){e.preventDefault();clave=$('pin').value.replace(/\s/g,'');guardia=$('gua').value.trim();if(!clave)return;$('le').textContent='Comprobando…';baja(true).then(function(){S('clave',clave);S('guardia',guardia);$('le').textContent='';entra()}).catch(function(x){clave='';$('le').textContent=x&&x.clave?'La clave no es correcta.':'No hay conexión. Intente de nuevo.'})};
 $('red').onclick=sinc;window.addEventListener('online',sinc);window.addEventListener('offline',function(){enLinea=false;pinta()});
 document.addEventListener('visibilitychange',function(){if(document.hidden)return;if(clave){sinc();if(!flujo&&!$('cam').hidden)enciende();try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(function(){})}catch(e){}}});
-setInterval(function(){if(clave&&!document.hidden)sinc()},20000);
+(function late(){setTimeout(function(){if(clave&&!document.hidden)sinc();late()},18000+Math.random()*6000)})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 if(clave&&lista.length){entra();sinc()}else{$('login').hidden=false;$('gua').value=guardia}
 window.__ing={leido:leido,abre:abre,est:est};
