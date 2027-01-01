@@ -423,4 +423,5 @@ window.INVITADOS = [
   { codigo: "edison-encalada", nombre: "Sr. Edison Encalada y Sra.", invitados: 2 },
   { codigo: "jaime-leon-o", nombre: "Sr. Jaime León O. y Sra.", invitados: 2 },
   { codigo: "luis-mario-barzallo", nombre: "Sr. Luis Mario Barzallo y Sra.", invitados: 2 },
+  { codigo: "nicolas-cortazar", nombre: "Sr. Nicolás Cortazar y Familia", invitados: 4 },
 ];
